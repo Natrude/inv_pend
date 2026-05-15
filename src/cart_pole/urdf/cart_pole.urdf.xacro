@@ -6,13 +6,14 @@
   <xacro:property name="pole_length" value="1.0"/>
   <xacro:property name="cart_size"   value="0.4"/>
   <xacro:property name="cart_height" value="0.1"/>
+  <xacro:property name="friction_mu" value="0.001"/>
 
   <link name="world"/>
 
   <joint name="slider_joint" type="prismatic">
     <parent link="world"/>
     <child link="cart"/>
-    <axis xyz="1 0 0"/>
+    <axis xyz="0 1 0"/>
     <limit lower="-2.5" upper="2.5" effort="100.0" velocity="10.0"/>
     <dynamics damping="0.5" friction="0.0"/>
   </joint>
@@ -35,13 +36,13 @@
     <parent link="cart"/>
     <child link="pole_1"/>
     <origin xyz="0 0 ${cart_height/2}"/>
-    <axis xyz="0 1 0"/>
-    <dynamics damping="0.01" friction="0.0"/>
+    <axis xyz="1 0 0"/>
+    <dynamics damping="0.01" friction="${friction_mu}"/>
   </joint>
 
   <link name="pole_1">
     <inertial>
-      <origin xyz="0.005 0 ${pole_length/2}"/>
+      <origin xyz="0 0.005 ${pole_length/2}"/>
       <mass value="${pole_mass}"/>
       <inertia
         ixx="${pole_mass * pole_length*pole_length / 3}"
@@ -63,13 +64,13 @@
     <parent link="pole_1"/>
     <child link="pole_2"/>
     <origin xyz="0 0 ${pole_length}"/>
-    <axis xyz="0 1 0"/>
-    <dynamics damping="0.01" friction="0.0"/>
+    <axis xyz="1 0 0"/>
+    <dynamics damping="0.01" friction="${friction_mu}"/>
   </joint>
 
   <link name="pole_2">
     <inertial>
-      <origin xyz="0.005 0 ${pole_length/2}"/>
+      <origin xyz="0 0.005 ${pole_length/2}"/>
       <mass value="${pole_mass}"/>
       <inertia
         ixx="${pole_mass * pole_length*pole_length / 3}"
