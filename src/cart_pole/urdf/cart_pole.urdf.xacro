@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<robot name="cart_pole" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="cart_mass"   value="1.0"/>
+  <xacro:property name="pole_mass"   value="0.1"/>
+  <xacro:property name="pole_length" value="1.0"/>
+  <xacro:property name="cart_size"   value="0.4"/>
+  <xacro:property name="cart_height" value="0.1"/>
+
+  <link name="world"/>
+
+  <joint name="slider_joint" type="prismatic">
+    <parent link="world"/>
+    <child link="cart"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="100.0" velocity="10.0"/>
+    <dynamics damping="0.5" friction="0.0"/>
+  </joint>
+
+  <link name="cart">
+    <inertial>
+      <mass value="${cart_mass}"/>
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><box size="${cart_size} ${cart_size} ${cart_height}"/></geometry>
+      <material name="blue"><color rgba="0.2 0.4 0.9 1"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="${cart_size} ${cart_size} ${cart_height}"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="pole_joint" type="continuous">
+    <parent link="cart"/>
+    <child link="pole_1"/>
+    <origin xyz="0 0 ${cart_height/2}"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.01" friction="0.0"/>
+  </joint>
+
+  <link name="pole_1">
+    <inertial>
+      <origin xyz="0.005 0 ${pole_length/2}"/>
+      <mass value="${pole_mass}"/>
+      <inertia
+        ixx="${pole_mass * pole_length*pole_length / 3}"
+        iyy="${pole_mass * pole_length*pole_length / 3}"
+        izz="0.001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 ${pole_length/2}"/>
+      <geometry><cylinder radius="0.025" length="${pole_length}"/></geometry>
+      <material name="red"><color rgba="0.9 0.2 0.2 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${pole_length/2}"/>
+      <geometry><cylinder radius="0.025" length="${pole_length}"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="pole_pole_joint" type="continuous">
+    <parent link="pole_1"/>
+    <child link="pole_2"/>
+    <origin xyz="0 0 ${pole_length}"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.01" friction="0.0"/>
+  </joint>
+
+  <link name="pole_2">
+    <inertial>
+      <origin xyz="0.005 0 ${pole_length/2}"/>
+      <mass value="${pole_mass}"/>
+      <inertia
+        ixx="${pole_mass * pole_length*pole_length / 3}"
+        iyy="${pole_mass * pole_length*pole_length / 3}"
+        izz="0.001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 ${pole_length/2}"/>
+      <geometry><cylinder radius="0.025" length="${pole_length}"/></geometry>
+      <material name="red"><color rgba="0.9 0.2 0.2 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${pole_length/2}"/>
+      <geometry><cylinder radius="0.025" length="${pole_length}"/></geometry>
+    </collision>
+  </link>
+  
+
+</robot>

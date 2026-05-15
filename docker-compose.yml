@@ -1,0 +1,15 @@
+services:
+  ros2_dev:
+    build: .
+    image: ros2_jazzy_dev
+    container_name: ros2_dev
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - ./src:/ros2_ws/src
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    stdin_open: true
+    tty: true
+    command: /bin/bash
