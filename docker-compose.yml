@@ -10,6 +10,8 @@ services:
     volumes:
       - ./src:/ros2_ws/src
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    devices:
+      - /dev/dri:/dev/dri
     stdin_open: true
     tty: true
     command: /bin/bash
