@@ -1,5 +1,6 @@
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, RegisterEventHandler
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, FindExecutable, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -42,8 +43,52 @@ def generate_launch_description():
         output='screen',
     )
 
+    joint_state_broadcaster_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['joint_state_broadcaster'],
+        output='screen',
+    )
+
+    cart_effort_controller_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['cart_effort_controller'],
+        output='screen',
+    )
+
+    cart_pole_controller = Node(
+        package='cart_pole',
+        executable='cart_pole_controller',
+        output='screen',
+    )
+
+    load_joint_state_broadcaster = RegisterEventHandler(
+        event_handler=OnProcessExit(
+            target_action=spawn_robot,
+            on_exit=[joint_state_broadcaster_spawner],
+        )
+    )
+
+    load_cart_effort_controller = RegisterEventHandler(
+        event_handler=OnProcessExit(
+            target_action=joint_state_broadcaster_spawner,
+            on_exit=[cart_effort_controller_spawner],
+        )
+    )
+
+    start_cart_pole_controller = RegisterEventHandler(
+        event_handler=OnProcessExit(
+            target_action=cart_effort_controller_spawner,
+            on_exit=[cart_pole_controller],
+        )
+    )
+
     return LaunchDescription([
         gazebo,
         robot_state_publisher,
         spawn_robot,
+        load_joint_state_broadcaster,
+        load_cart_effort_controller,
+        start_cart_pole_controller,
     ])

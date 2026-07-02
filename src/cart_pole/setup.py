@@ -13,8 +13,13 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
         (os.path.join('share', package_name, 'urdf'),   glob('urdf/*')),
+        (os.path.join('share', package_name, 'config'), glob('config/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    entry_points={'console_scripts': []},
+    entry_points={
+        'console_scripts': [
+            'cart_pole_controller = cart_pole.cart_pole_controller:main',
+        ],
+    },
 )
